@@ -1,0 +1,412 @@
+/* ==========================================================================
+   1. DESIGN TOKENS & RESET SYSTEM
+   ========================================================================== */
+:root {
+    --bg-dark: #0b0f19;
+    --bg-card: #131a26;
+    --border-color: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --brand-accent: #38bdf8;
+    --brand-gradient: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+    --card-gradient: linear-gradient(145deg, #131a26 0%, #172237 100%);
+    --font-primary: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: var(--font-primary);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+}
+
+body {
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. REUSABLE COMPONENTS & HEADERS
+   ========================================================================== */
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    margin-bottom: 0.75rem;
+}
+
+.title-line {
+    width: 60px;
+    height: 4px;
+    background: var(--brand-gradient);
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+   3. NAVIGATION BAR ARCHITECTURE
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 8%;
+    background-color: rgba(11, 15, 25, 0.85);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.logo span {
+    color: var(--brand-accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--brand-accent);
+}
+
+/* ==========================================================================
+   4. HERO / BIO LAYOUT
+   ========================================================================== */
+.hero-section {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    gap: 4rem;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    margin-bottom: 0.5rem;
+}
+
+.hero-content .highlight {
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content h2 {
+    font-size: 1.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.bio-text {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.btn {
+    padding: 0.8rem 2rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--brand-gradient);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    background: transparent;
+}
+
+.btn-secondary:hover {
+    background: var(--border-color);
+    transform: translateY(-2px);
+}
+
+.hero-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.avatar-frame {
+    width: 280px;
+    height: 280px;
+    border-radius: 24px;
+    background: var(--card-gradient);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.telemetry-icon {
+    font-size: 5rem;
+    color: var(--brand-accent);
+}
+
+/* ==========================================================================
+   5. TECHNICAL SHOWCASE GRID (SKILLS)
+   ========================================================================== */
+.skills-section {
+    padding: 6rem 8%;
+    background-color: #0e1320;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+}
+
+.skill-card {
+    background: var(--card-gradient);
+    border: 1px solid var(--border-color);
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(56, 189, 248, 0.4);
+}
+
+.skill-card.specialized {
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-icon {
+    font-size: 1.4rem;
+    color: var(--brand-accent);
+}
+
+.skill-card h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.skill-card ul {
+    list-style: none;
+}
+
+.skill-card li {
+    color: var(--text-secondary);
+    padding: 0.4rem 0;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+}
+
+.skill-card li:last-child {
+    border-bottom: none;
+}
+
+/* ==========================================================================
+   6. TIMELINE & MILESTONES (EXPERIENCE)
+   ========================================================================== */
+.experience-section {
+    padding: 6rem 8%;
+}
+
+.timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 2rem;
+    border-left: 2px solid var(--border-color);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    width: 14px;
+    height: 14px;
+    background: var(--brand-accent);
+    border-radius: 50%;
+    position: absolute;
+    left: calc(-2rem - 8px);
+    top: 6px;
+    box-shadow: 0 0 10px var(--brand-accent);
+}
+
+.timeline-date {
+    font-weight: 700;
+    color: var(--brand-accent);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.timeline-content {
+    background: var(--card-gradient);
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    border-radius: 8px;
+}
+
+.timeline-content h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.company {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.timeline-content p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   7. ACTIONABLE CONTACT & FOOTER
+   ========================================================================== */
+.contact-section {
+    padding: 6rem 8%;
+    background-color: #0e1320;
+    text-align: center;
+}
+
+.contact-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-container p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--card-gradient);
+    border: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.contact-btn:hover {
+    border-color: var(--brand-accent);
+    transform: translateY(-2px);
+}
+
+.social-cluster {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.social-cluster a {
+    font-size: 1.8rem;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+}
+
+.social-cluster a:hover {
+    color: var(--brand-accent);
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--bg-dark);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE DESIGN (BREAKPOINTS)
+   ========================================================================== */
+@media (max-width: 968px) {
+    .hero-section {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+        justify-content: center;
+    }
+    .hero-content h1 { font-size: 2.8rem; }
+    .cta-buttons { justify-content: center; }
+    .navbar { padding: 1.2rem 5%; }
+}
